@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Vincents Schema 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  // ════════════════════════════════════════
+  //  FIREBASE CONFIG – byt ut dessa värden!
+  //  Se instruktionerna i appen (⚙️ knappen)
+  // ════════════════════════════════════════
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDSwLsHoKqaBnsQIIB9uZiCo5sDrN2nHAQ",
+    authDomain: "vincents-schema.firebaseapp.com",
+    databaseURL: "https://vincents-schema-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "vincents-schema",
+    storageBucket: "vincents-schema.firebasestorage.app",
+    messagingSenderId: "594409029608",
+    appId: "1:594409029608:web:51c580c0927a75b801ae5d"
+  };
+
+  const IS_CONFIGURED = !FIREBASE_CONFIG.apiKey.includes('DIN_');
+  window._fbConfigured = IS_CONFIGURED;
+
+  if (IS_CONFIGURED) {
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getDatabase(app);
+    const scheduleRef = ref(db, 'schema2026');
+
+    window._fbSave = (data) => {
+      set(scheduleRef, { overrides: data, updatedAt: Date.now() });
+    };
+
+    window._fbListen = (callback) => {
+      onValue(scheduleRef, (snap) => {
+        const val = snap.val();
+        if (val && val.overrides) callback(val.overrides, val.updatedAt);
+      });
+    };
+  }
+</script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F0EAE0;
+  --surface: #FFFCF7;
+  --border: #DDD0C0;
+  --text: #241C14;
+  --muted: #9A8A78;
+  --s-dk: #1E6DAD;
+  --s-md: #4A8FD4;
+  --s-lt: #8EC0E8;
+  --s-cell: #CBE4F8;
+  --s-cell-dk: #B0D2F0;
+  --j-dk: #B22D64;
+  --j-md: #DA5A8E;
+  --j-lt: #EE9ABF;
+  --j-cell: #F9C8DC;
+  --j-cell-dk: #F4AECA;
+  --ov: #C47200;
+  --ov-cell: #FDEABF;
+  --ov-border: #E9A818;
+  --r: 14px;
+  --sh: 0 2px 12px rgba(36,28,20,.10);
+  --nav-h: 60px;
+  --stats-h: 100px;
+}
+html, body { height: 100%; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: calc(var(--nav-h) + var(--stats-h) + 8px);
+}
+
+/* ─ TOP HEADER ─ */
+.hdr {
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--sh);
+}
+.hdr-title { font-size: 17px; font-weight: 700; letter-spacing: -.2px; display: flex; align-items: center; gap: 6px; }
+.hdr-title small { font-size: 11px; color: var(--muted); font-weight: 500; }
+.hdr-actions { display: flex; gap: 6px; }
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all .15s;
+  color: var(--text);
+}
+.icon-btn:active { transform: scale(.92); }
+.icon-btn.active { background: var(--s-dk); border-color: var(--s-dk); }
+
+/* ─ LEGEND ─ */
+.legend-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 16px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+}
+.leg { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.leg-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.leg-s { background: var(--s-cell); border: 1.5px solid var(--s-lt); }
+.leg-j { background: var(--j-cell); border: 1.5px solid var(--j-lt); }
+.leg-ov { background: var(--ov-cell); border: 1.5px solid var(--ov-border); }
+
+/* ─ MONTH NAV ─ */
+.mnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+}
+.mnav-title { font-size: 20px; font-weight: 700; }
+.mnav-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.nav-arrows { display: flex; gap: 6px; }
+.arrow-btn {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all .12s;
+}
+.arrow-btn:active { transform: scale(.9); background: var(--bg); }
+
+/* ─ EDIT BAR ─ */
+.edit-bar {
+  display: none;
+  margin: 0 12px 8px;
+  background: #FFF5D0;
+  border: 1.5px solid #F0C040;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  color: #7A4A00;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.edit-bar.on { display: flex; }
+.mini-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1.5px solid #FFA0A0;
+  background: #fff;
+  color: #AA2222;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ─ CALENDAR GRID ─ */
+.cal-wrap { padding: 0 10px 8px; }
+.dheads {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  padding-bottom: 4px;
+}
+.dhead {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 2px 0;
+}
+.dgrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.day {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 3px 3px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform .1s;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+.day:active:not(.empty) { transform: scale(.88); }
+.day.empty { background: transparent; border-color: transparent; cursor: default; }
+.day.stefan { background: var(--s-cell); border-color: var(--s-lt); }
+.day.johanna { background: var(--j-cell); border-color: var(--j-lt); }
+.day.handover.stefan { background: linear-gradient(135deg, var(--ov-cell) 35%, var(--s-cell) 65%); border-color: var(--ov-border); }
+.day.handover.johanna { background: linear-gradient(135deg, var(--ov-cell) 35%, var(--j-cell) 65%); border-color: var(--ov-border); }
+.day.special-hov.stefan { background: linear-gradient(135deg, var(--ov-cell) 35%, var(--s-cell) 65%); border-color: var(--ov-border); border-style: dashed; }
+.day.special-hov.johanna { background: linear-gradient(135deg, var(--ov-cell) 35%, var(--j-cell) 65%); border-color: var(--ov-border); border-style: dashed; }
+.day.today { box-shadow: 0 0 0 2.5px var(--s-dk); }
+.day.manual::after { content: '✎'; position: absolute; top: 1px; right: 3px; font-size: 8px; color: var(--muted); }
+.dnum {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dlabel {
+  font-size: 7px;
+  line-height: 1.25;
+  color: #7A4A00;
+  font-weight: 600;
+  margin-top: 1px;
+}
+.dpip {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  margin-top: auto;
+  align-self: flex-end;
+}
+.stefan .dpip { background: var(--s-dk); }
+.johanna .dpip { background: var(--j-dk); }
+.handover .dpip, .special-hov .dpip { background: var(--ov); }
+
+/* ─ STATS BAR (fixed above bottom nav) ─ */
+.stats-bar {
+  position: fixed;
+  bottom: var(--nav-h);
+  left: 0; right: 0;
+  height: var(--stats-h);
+  background: var(--surface);
+  border-top: 1.5px solid var(--border);
+  padding: 10px 16px 8px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.07);
+  z-index: 40;
+}
+.stats-row { display: flex; align-items: center; gap: 10px; }
+.stats-parent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stats-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.sdot-s { background: var(--s-cell); border: 2px solid var(--s-lt); }
+.sdot-j { background: var(--j-cell); border: 2px solid var(--j-lt); }
+.stats-name { font-size: 12.5px; font-weight: 500; }
+.stats-val { font-size: 16px; font-weight: 700; }
+.sval-s { color: var(--s-dk); }
+.sval-j { color: var(--j-dk); }
+.stats-bar-wrap {
+  height: 6px;
+  background: var(--j-cell);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.stats-bar-inner {
+  height: 100%;
+  background: var(--s-md);
+  border-radius: 3px;
+  transition: width .5s;
+}
+.stats-bal {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ─ SYNC STATUS ─ */
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin: 6px auto 0;
+  display: flex;
+  justify-content: center;
+}
+.sync-pill.ok { color: #1A7A3A; background: #D4F5DF; }
+.sync-pill.warn { color: #8A5000; background: #FDECC0; }
+.sync-dot { width: 6px; height: 6px; border-radius: 50%; }
+.ok .sync-dot { background: #1A7A3A; }
+.warn .sync-dot { background: #C47200; }
+
+/* ─ BOTTOM NAV ─ */
+.bnav {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--surface);
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+  z-index: 50;
+}
+.bnav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .15s;
+}
+.bnav-btn .ico { font-size: 22px; line-height: 1; }
+.bnav-btn.on { color: var(--s-dk); }
+
+/* ─ PANELS (VIEWS) ─ */
+.view { display: none; }
+.view.on { display: block; }
+
+/* ─ YEAR PANEL ─ */
+.yr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 12px;
+}
+.mm {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mm:active { transform: scale(.96); }
+.mm-name { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+.mm-days { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; }
+.mm-d { height: 6px; border-radius: 1.5px; }
+.mm-d.stefan { background: var(--s-lt); }
+.mm-d.johanna { background: var(--j-lt); }
+.mm-d.handover, .mm-d.special-hov { background: var(--ov-border); }
+.mm-d.empty { background: transparent; }
+.mm-stats { display: flex; gap: 6px; margin-top: 5px; font-size: 10px; }
+.mm-sv { color: var(--s-dk); font-weight: 700; }
+.mm-jv { color: var(--j-dk); font-weight: 700; }
+
+/* ─ MONTHS LIST ─ */
+.mlist { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.mlist-row {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mlist-row.cur { border-color: var(--s-md); background: var(--s-cell); }
+.mlist-row:active { transform: scale(.97); }
+.mlist-name { font-size: 13px; font-weight: 600; min-width: 60px; }
+.mlist-bar { flex: 1; height: 10px; background: var(--j-cell); border-radius: 5px; overflow: hidden; }
+.mlist-bar-s { height: 100%; background: var(--s-md); border-radius: 5px; transition: width .4s; }
+.mlist-nums { font-size: 12px; min-width: 52px; text-align: right; }
+
+/* ─ KOMPENSATION ─ */
+.comp-view { padding: 12px; display: none; }
+.comp-view.on { display: block; }
+.comp-card {
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.comp-section { padding: 14px; }
+.comp-section + .comp-section { border-top: 1px solid var(--border); }
+.comp-h { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin-bottom: 10px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+.field select, .field input {
+  width: 100%; padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field select:focus, .field input:focus { border-color: var(--s-md); background: var(--surface); }
+.calc-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--s-dk);
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.calc-btn:active { opacity: .85; }
+.comp-result { display: none; margin-top: 12px; }
+.comp-result.show { display: block; }
+.result-card {
+  border-radius: 12px;
+  border: 1.5px solid;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.result-card.neutral { border-color: var(--border); background: var(--surface); }
+.result-card.bad { border-color: #F0A0A0; background: #FFF2F2; }
+.result-card.good { border-color: #90D0A0; background: #F0FAF2; }
+.result-row {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.result-row + .result-row { border-top: 1px solid rgba(0,0,0,.06); }
+.result-ico { font-size: 22px; flex-shrink: 0; }
+.result-text strong { display: block; font-size: 14px; }
+.result-text small { font-size: 12px; color: var(--muted); }
+.day-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 14px 12px; }
+.chip {
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1.5px solid;
+}
+.chip-stefan { background: var(--s-cell); color: var(--s-dk); border-color: var(--s-lt); }
+.chip-johanna { background: var(--j-cell); color: var(--j-dk); border-color: var(--j-lt); }
+.apply-btn {
+  width: 100%;
+  padding: 13px;
+  background: #1A8A3A;
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.apply-btn:active { opacity: .85; }
+
+/* ─ SETUP PANEL ─ */
+.setup-view { padding: 14px; display: none; }
+.setup-view.on { display: block; }
+.setup-card {
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.setup-h { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.setup-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+.step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 26px; height: 26px;
+  background: var(--s-dk);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-text { font-size: 13px; line-height: 1.65; }
+.step-text a { color: var(--s-dk); }
+.step-text code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: monospace;
+}
+.config-block {
+  background: #1E1E2E;
+  color: #CDD6F4;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 11.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+  margin: 8px 0;
+  white-space: pre;
+}
+.highlight { color: #F5C2E7; }
+
+/* ─ TOAST ─ */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-h) + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(30,20,10,.88);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transition: all .25s;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─ UTILS ─ */
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+  padding: 14px 14px 6px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div>
+    <div class="hdr-title">👦 Vincents Schema</div>
+  </div>
+  <div class="hdr-actions">
+    <button class="icon-btn" id="editBtn" onclick="toggleEdit()" title="Redigera">✏️</button>
+
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <div class="leg"><div class="leg-dot leg-s"></div>Stefan</div>
+  <div class="leg"><div class="leg-dot leg-j"></div>Johanna</div>
+  <div class="leg"><div class="leg-dot leg-ov"></div>Överlämning</div>
+  <div id="syncPill" style="margin-left:auto"></div>
+</div>
+
+<!-- ═══ VIEW: CALENDAR ═══ -->
+<div class="view on" id="viewCal">
+  <div class="mnav">
+    <div>
+      <div class="mnav-title" id="mnavTitle"></div>
+      <div class="mnav-sub" id="mnavSub"></div>
+    </div>
+    <div class="nav-arrows">
+      <button class="arrow-btn" onclick="changeMonth(-1)">‹</button>
+      <button class="arrow-btn" onclick="changeMonth(1)">›</button>
+    </div>
+  </div>
+  <div class="edit-bar" id="editBar">
+    <span>Klicka en dag för att byta förälder</span>
+    <button class="mini-btn" onclick="resetMonth()">Nollställ</button>
+  </div>
+  <div class="cal-wrap">
+    <div class="dheads" id="dheads"></div>
+    <div class="dgrid" id="dgrid"></div>
+  </div>
+  <!-- Stats -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stats-row">
+      <div class="stats-parent">
+        <div class="stats-dot sdot-s"></div>
+        <div class="stats-name">Stefan</div>
+      </div>
+      <div class="stats-val sval-s" id="sv-m">–</div>
+      <div style="width:16px;text-align:center;color:var(--muted);font-size:12px">·</div>
+      <div class="stats-val sval-j" id="jv-m">–</div>
+      <div class="stats-parent" style="justify-content:flex-end">
+        <div class="stats-name">Johanna</div>
+        <div class="stats-dot sdot-j"></div>
+      </div>
+    </div>
+    <div class="stats-bar-wrap">
+      <div class="stats-bar-inner" id="bar-m"></div>
+    </div>
+    <div class="stats-bal" id="bal-m"></div>
+  </div>
+  <div style="padding:4px 12px 8px;font-size:10.5px;color:var(--muted);text-align:center">
+    ✎ = ändrad dag &nbsp;·&nbsp; Streckad kantlinje = ej torsdagsöverlämning
+  </div>
+  <div style="height:180px"></div>
+</div>
+
+<!-- ═══ VIEW: YEAR ═══ -->
+<div class="view" id="viewYear">
+  <div class="section-title">Årsöversikt 2026</div>
+  <div class="yr-grid" id="yearGrid"></div>
+  <div class="section-title">Balans per månad</div>
+  <div class="mlist" id="mlist"></div>
+  <div style="margin:0 12px 12px;background:var(--surface);border-radius:12px;border:1.5px solid var(--border);padding:12px 14px">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px">Hela 2026</div>
+    <div class="stats-row">
+      <div class="stats-parent"><div class="stats-dot sdot-s"></div><div class="stats-name">Stefan</div></div>
+      <div class="stats-val sval-s" id="sv-y">–</div>
+      <div style="width:16px;text-align:center;color:var(--muted);font-size:12px">·</div>
+      <div class="stats-val sval-j" id="jv-y">–</div>
+      <div class="stats-parent" style="justify-content:flex-end"><div class="stats-name">Johanna</div><div class="stats-dot sdot-j"></div></div>
+    </div>
+    <div class="stats-bar-wrap"><div class="stats-bar-inner" id="bar-y"></div></div>
+    <div class="stats-bal" id="bal-y"></div>
+  </div>
+</div>
+
+<!-- ═══ VIEW: KOMPENSATION ═══ -->
+<div class="comp-view" id="viewComp">
+  <div class="comp-card">
+    <div class="comp-section">
+      <div class="comp-h">Beräkna byte av dagar</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px">
+        Om en förälder reser bort under sin tid med Vincent hjälper detta verktyg att räkna ut hur ni kan byta dagar så att det blir rättvist.
+      </p>
+      <div class="field">
+        <label>Vem reser bort?</label>
+        <select id="cParent">
+          <option value="stefan">Stefan</option>
+          <option value="johanna">Johanna</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Från och med</label>
+        <input type="date" id="cStart" min="2026-01-01" max="2026-12-31" value="2026-05-01">
+      </div>
+      <div class="field">
+        <label>Antal dagar borta</label>
+        <input type="number" id="cDays" min="1" max="30" value="7">
+      </div>
+      <button class="calc-btn" onclick="runComp()">Räkna ut 🔄</button>
+    </div>
+  </div>
+
+  <div class="comp-result" id="compResult"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bnav-btn on" id="nav-cal" onclick="showTab('cal')">
+    <span class="ico">📅</span>Kalender
+  </button>
+  <button class="bnav-btn" id="nav-year" onclick="showTab('year')">
+    <span class="ico">📊</span>Översikt
+  </button>
+  <button class="bnav-btn" id="nav-comp" onclick="showTab('comp')">
+    <span class="ico">🔄</span>Byta dagar
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════
+//  CONSTANTS & STATE
+// ═══════════════════════════════════════
+const STEFAN='stefan', JOHANNA='johanna';
+const MN=['Januari','Februari','Mars','April','Maj','Juni','Juli','Augusti','September','Oktober','November','December'];
+const MNS=['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'];
+const DN=['Mån','Tis','Ons','Tor','Fre','Lör','Sön'];
+const CY=2026;
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const REF_MS=new Date(2026,3,6).getTime(); // Mon Apr 6 = cycle day 0
+const MS=864e5;
+let curMonth=TODAY.getFullYear()===CY ? TODAY.getMonth() : 0;
+let editMode=false;
+let syncPending=false;
+
+// ═══════════════════════════════════════
+//  SPECIAL HANDOVERS (non-Thursday)
+// ═══════════════════════════════════════
+const SPECIAL_HANDOVERS = {
+  '2026-02-16': 'Johanna lämnar\nStefan hämtar',
+  '2026-03-02': 'Stefan lämnar\nJohanna hämtar',
+  '2026-03-08': 'Överlämning',
+  '2026-07-19': 'Överlämning',
+  '2026-07-26': 'Överlämning',
+  '2026-08-02': 'Överlämning',
+  '2026-08-09': 'Överlämning',
+  '2026-08-23': 'Överlämning',
+  '2026-08-30': 'Överlämning',
+};
+
+// ═══════════════════════════════════════
+//  DEFAULTS (from calendar images)
+// ═══════════════════════════════════════
+function buildDefaults(){
+  const o={};
+  function s(y,m,d,p){ o[`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`]=p; }
+  // Sportlov v6: Stefan hela veckan
+  s(2026,2,2,STEFAN); s(2026,2,3,STEFAN); s(2026,2,4,STEFAN);
+  // Sportlov v7: Johanna hela veckan
+  s(2026,2,9,JOHANNA); s(2026,2,10,JOHANNA); s(2026,2,11,JOHANNA);
+  // Lov v10: Johanna förlängd
+  s(2026,3,5,JOHANNA); s(2026,3,6,JOHANNA); s(2026,3,7,JOHANNA);
+  // Lov v11: Stefan förlängd
+  s(2026,3,12,STEFAN); s(2026,3,13,STEFAN); s(2026,3,14,STEFAN); s(2026,3,15,STEFAN);
+  // Sommar v29: Stefan
+  for(let d=13;d<=19;d++) s(2026,7,d,STEFAN);
+  // Sommar v30: Johanna
+  for(let d=20;d<=26;d++) s(2026,7,d,JOHANNA);
+  // Sommar v31: Stefan
+  for(let d=27;d<=31;d++) s(2026,7,d,STEFAN);
+  s(2026,8,1,STEFAN); s(2026,8,2,STEFAN);
+  // Sommar v32: Johanna
+  for(let d=3;d<=9;d++) s(2026,8,d,JOHANNA);
+  // Sommar v34
+  s(2026,8,17,STEFAN);
+  s(2026,8,18,JOHANNA); s(2026,8,19,JOHANNA); s(2026,8,20,JOHANNA);
+  s(2026,8,21,STEFAN);  s(2026,8,22,STEFAN);  s(2026,8,23,STEFAN);
+  // Sommar v35
+  s(2026,8,28,STEFAN); s(2026,8,29,STEFAN); s(2026,8,30,STEFAN);
+  return o;
+}
+
+let ov={};
+try{ const sv=localStorage.getItem('vs2026v6'); ov=sv?JSON.parse(sv):buildDefaults(); }
+catch(e){ ov=buildDefaults(); }
+
+function fmtKey(y,m,d){ return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function keyDt(dt){ return fmtKey(dt.getFullYear(),dt.getMonth(),dt.getDate()); }
+
+// ═══════════════════════════════════════
+//  FIREBASE SYNC
+// ═══════════════════════════════════════
+function initFirebase(){
+  if(!window._fbConfigured){
+    renderSyncPill(false, 'Lokal – ej delad');
+    renderSetupStatus(false);
+    return;
+  }
+  renderSyncPill(true, 'Ansluter...');
+  window._fbListen((remoteOv, updatedAt)=>{
+    ov = remoteOv;
+    try{ localStorage.setItem('vs2026v6', JSON.stringify(ov)); }catch(e){}
+    renderAll();
+    const d=new Date(updatedAt);
+    renderSyncPill(true, `Synkad ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`);
+  });
+  renderSetupStatus(true);
+}
+
+function persist(){
+  try{ localStorage.setItem('vs2026v6', JSON.stringify(ov)); }catch(e){}
+  if(window._fbConfigured && window._fbSave){
+    window._fbSave(ov);
+    renderSyncPill(true, 'Sparar...');
+    setTimeout(()=> renderSyncPill(true, 'Synkad'), 1500);
+  }
+}
+
+function renderSyncPill(ok, label){
+  document.getElementById('syncPill').innerHTML=
+    `<div class="sync-pill ${ok?'ok':'warn'}"><div class="sync-dot"></div>${label}</div>`;
+}
+
+function renderSetupStatus(ok){
+  const el = document.getElementById('fbStatusInner');
+  if(!el) return;
+  el.innerHTML = ok
+    ? `<div style="color:#1A7A3A;font-weight:600;font-size:14px">✅ Firebase är konfigurerat och aktivt!</div><div style="font-size:12.5px;color:var(--muted);margin-top:4px">Alla ändringar synkas direkt till Johanna.</div>`
+    : `<div style="color:#C47200;font-weight:600;font-size:14px">⚠️ Firebase ej konfigurerat</div><div style="font-size:12.5px;color:var(--muted);margin-top:4px">Schemat sparas bara lokalt på din enhet. Följ stegen ovan för att dela med Johanna.</div>`;
+}
+
+// ═══════════════════════════════════════
+//  SCHEDULE LOGIC
+// ═══════════════════════════════════════
+function cyclePos(dt){
+  const diff=Math.round((dt.getTime()-REF_MS)/MS);
+  return((diff%14)+14)%14;
+}
+function defaultParent(dt){
+  const c=cyclePos(dt);
+  return(c<=2||c>=10)?STEFAN:JOHANNA;
+}
+function getParent(dt){ const k=keyDt(dt); return ov[k]!==undefined?ov[k]:defaultParent(dt); }
+function isManual(dt){ return ov[keyDt(dt)]!==undefined; }
+function isStdHov(dt){
+  if(isManual(dt)) return false;
+  const c=cyclePos(dt); return c===3||c===10;
+}
+function stdHovLabel(dt){ return cyclePos(dt)===3?'Stefan lämnar\nJohanna hämtar':'Johanna lämnar\nStefan hämtar'; }
+function getSpecialHov(dt){ return SPECIAL_HANDOVERS[keyDt(dt)]||null; }
+
+function toggleDay(dt){
+  const k=keyDt(dt);
+  if(ov[k]===undefined){ ov[k]=getParent(dt)===STEFAN?JOHANNA:STEFAN; }
+  else if(ov[k]===STEFAN){ ov[k]=JOHANNA; }
+  else { delete ov[k]; }
+  persist(); renderAll();
+  showToast('Dag uppdaterad ✓');
+}
+
+function resetMonth(){
+  if(!confirm(`Nollställa alla ändringar i ${MN[curMonth]}?`)) return;
+  const def=buildDefaults();
+  const days=new Date(CY,curMonth+1,0).getDate();
+  for(let d=1;d<=days;d++){
+    const k=fmtKey(CY,curMonth,d);
+    if(def[k]) ov[k]=def[k]; else delete ov[k];
+  }
+  persist(); renderAll();
+  showToast(`${MN[curMonth]} återställd`);
+}
+
+// ═══════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════
+function monthStats(m){
+  const days=new Date(CY,m+1,0).getDate();
+  let sv=0,jv=0;
+  for(let d=1;d<=days;d++){ getParent(new Date(CY,m,d))===STEFAN?sv++:jv++; }
+  return{sv,jv,total:days};
+}
+function yearStats(){
+  let sv=0,jv=0;
+  for(let m=0;m<12;m++){ const s=monthStats(m);sv+=s.sv;jv+=s.jv; }
+  return{sv,jv};
+}
+function balText(diff){
+  if(diff===0) return '✅ Perfekt 50/50 balans';
+  const a=Math.abs(diff),w=diff>0?'Stefan':'Johanna';
+  const c=diff>0?'var(--s-dk)':'var(--j-dk)';
+  return `<span style="color:${c};font-weight:600">${w}</span> har ${a} extra natt${a>1?'er':''}`;
+}
+
+// ═══════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════
+function renderAll(){ renderCalendar(); renderStats(); if(activeTab==='year') renderYearView(); }
+
+function renderCalendar(){
+  const ms=monthStats(curMonth);
+  document.getElementById('mnavTitle').textContent=`${MN[curMonth]} ${CY}`;
+  document.getElementById('mnavSub').textContent=`Vecka ${getWeekNum(new Date(CY,curMonth,1))}–${getWeekNum(new Date(CY,curMonth+1,0))}`;
+  document.getElementById('dheads').innerHTML=DN.map(d=>`<div class="dhead">${d}</div>`).join('');
+
+  const grid=document.getElementById('dgrid');
+  grid.innerHTML='';
+  const off=(new Date(CY,curMonth,1).getDay()+6)%7;
+  const days=new Date(CY,curMonth+1,0).getDate();
+  for(let i=0;i<off;i++) grid.innerHTML+=`<div class="day empty"></div>`;
+
+  for(let d=1;d<=days;d++){
+    const dt=new Date(CY,curMonth,d);
+    const p=getParent(dt);
+    const stdH=isStdHov(dt);
+    const specH=getSpecialHov(dt);
+    const man=isManual(dt);
+    const tod=dt.getTime()===TODAY.getTime();
+
+    let cls=`day ${p}`;
+    if(stdH) cls+=' handover';
+    else if(specH) cls+=' special-hov';
+    if(tod) cls+=' today';
+    if(man) cls+=' manual';
+
+    let lbl='';
+    if(stdH) lbl=`<div class="dlabel">${stdHovLabel(dt).replace('\n','<br>')}</div>`;
+    else if(specH) lbl=`<div class="dlabel">${specH.replace('\n','<br>')}</div>`;
+
+    const cell=document.createElement('div');
+    cell.className=cls;
+    cell.innerHTML=`<div class="dnum">${d}</div>${lbl}<div class="dpip"></div>`;
+    if(editMode) cell.addEventListener('click',()=>toggleDay(dt));
+    grid.appendChild(cell);
+  }
+}
+
+function renderStats(){
+  const ms=monthStats(curMonth);
+  const ys=yearStats();
+  const mp=Math.round(ms.sv/ms.total*100);
+  const yp=Math.round(ys.sv/365*100);
+
+  document.getElementById('sv-m').textContent=ms.sv+' nätter';
+  document.getElementById('jv-m').textContent=ms.jv+' nätter';
+  document.getElementById('bar-m').style.width=mp+'%';
+  document.getElementById('bal-m').innerHTML=balText(ms.sv-ms.jv);
+
+  document.getElementById('sv-y').textContent=ys.sv;
+  document.getElementById('jv-y').textContent=ys.jv;
+  document.getElementById('bar-y').style.width=yp+'%';
+  document.getElementById('bal-y').innerHTML=balText(ys.sv-ys.jv);
+}
+
+function renderYearView(){
+  const grid=document.getElementById('yearGrid');
+  grid.innerHTML='';
+  for(let m=0;m<12;m++){
+    const days=new Date(CY,m+1,0).getDate();
+    const off=(new Date(CY,m,1).getDay()+6)%7;
+    const s=monthStats(m);
+    let h='';
+    for(let i=0;i<off;i++) h+=`<div class="mm-d empty"></div>`;
+    for(let d=1;d<=days;d++){
+      const dt=new Date(CY,m,d);
+      const p=getParent(dt);
+      const hov=isStdHov(dt)||!!getSpecialHov(dt);
+      h+=`<div class="mm-d ${hov?(isStdHov(dt)?'handover':'special-hov'):p}"></div>`;
+    }
+    const div=document.createElement('div'); div.className='mm';
+    const bal=s.sv-s.jv;
+    const balTxt=bal===0?'✓':(bal>0?`+${bal}S`:`+${-bal}J`);
+    const balCol=bal===0?'#1A7A3A':(bal>0?'var(--s-dk)':'var(--j-dk)');
+    div.innerHTML=`<div class="mm-name">${MNS[m]}</div><div class="mm-days">${h}</div><div class="mm-stats"><span class="mm-sv">S:${s.sv}</span><span class="mm-jv">J:${s.jv}</span><span style="margin-left:auto;color:${balCol};font-weight:700;font-size:10px">${balTxt}</span></div>`;
+    div.addEventListener('click',()=>{ curMonth=m; showTab('cal'); renderAll(); });
+    grid.appendChild(div);
+  }
+
+  const mlist=document.getElementById('mlist');
+  mlist.innerHTML='';
+  for(let m=0;m<12;m++){
+    const s=monthStats(m);
+    const pct=Math.round(s.sv/s.total*100);
+    const div=document.createElement('div');
+    div.className=`mlist-row${m===curMonth?' cur':''}`;
+    div.innerHTML=`<div class="mlist-name">${MNS[m]}</div><div class="mlist-bar"><div class="mlist-bar-s" style="width:${pct}%"></div></div><div class="mlist-nums"><span style="color:var(--s-dk);font-weight:700">${s.sv}</span><span style="color:var(--muted)"> / </span><span style="color:var(--j-dk);font-weight:700">${s.jv}</span></div>`;
+    div.addEventListener('click',()=>{ curMonth=m; showTab('cal'); renderAll(); });
+    mlist.appendChild(div);
+  }
+  renderStats();
+}
+
+// ═══════════════════════════════════════
+//  KOMPENSATION (förenklad)
+// ═══════════════════════════════════════
+function runComp(){
+  const parent=document.getElementById('cParent').value;
+  const startStr=document.getElementById('cStart').value;
+  const numDays=parseInt(document.getElementById('cDays').value)||7;
+  const res=document.getElementById('compResult');
+
+  if(!startStr){ showToast('Välj ett startdatum'); return; }
+  const [yr,mo,dy]=startStr.split('-').map(Number);
+  if(yr!==CY){ showToast('Välj ett datum under 2026'); return; }
+
+  const startDt=new Date(yr,mo-1,dy);
+  const other=parent===STEFAN?JOHANNA:STEFAN;
+  const myName=parent===STEFAN?'Stefan':'Johanna';
+  const otherName=other===STEFAN?'Stefan':'Johanna';
+  const endDt=new Date(startDt.getTime()+(numDays-1)*MS);
+
+  // Räkna ut vilka nätter som "försvinner"
+  const lost=[];
+  for(let i=0;i<numDays;i++){
+    const d=new Date(startDt); d.setDate(d.getDate()+i);
+    if(d.getFullYear()===CY && getParent(d)===parent) lost.push(new Date(d));
+  }
+
+  // Hitta närmaste möjliga kompensationsdagar efter resan
+  const sugg=[];
+  let cur=new Date(endDt); cur.setDate(cur.getDate()+1);
+  let lim=180;
+  while(sugg.length<lost.length && lim-->0 && cur.getFullYear()===CY){
+    if(getParent(cur)===other) sugg.push(new Date(cur));
+    cur.setDate(cur.getDate()+1);
+  }
+
+  const fmt=d=>`${d.getDate()} ${MNS[d.getMonth()]}`;
+  const chip=(d,p)=>`<div class="chip chip-${p}">${fmt(d)}</div>`;
+
+  let html='';
+
+  if(lost.length===0){
+    html=`<div class="result-card good">
+      <div class="result-row"><div class="result-ico">✅</div><div class="result-text"><strong>Inga dagar att kompensera</strong><small>${myName} har ingen schemalagd tid med Vincent under de här dagarna</small></div></div>
+    </div>`;
+  } else {
+    // Visa vilka dagar som "försvinner"
+    html+=`<div class="result-card bad">
+      <div class="result-row"><div class="result-ico">✈️</div><div class="result-text"><strong>${myName} reser ${numDays} dagar</strong><small>${fmt(startDt)} – ${fmt(endDt)}</small></div></div>
+      <div class="result-row"><div class="result-ico">😔</div><div class="result-text"><strong>${lost.length} natt${lost.length>1?'er':''} med Vincent missas</strong><small>${otherName} tar hand om Vincent de dagarna</small></div></div>
+    </div>
+    <div class="day-chips">${lost.map(d=>chip(d,parent)).join('')}</div>`;
+
+    if(sugg.length>0){
+      html+=`<div class="result-card good">
+        <div class="result-row"><div class="result-ico">💡</div><div class="result-text"><strong>Förslag: ${otherName} ger tillbaka ${sugg.length} dag${sugg.length>1?'ar':''}</strong><small>${myName} får dessa dagar istället – ${otherName} hämtar Vincent de dagarna</small></div></div>
+      </div>
+      <div class="day-chips">${sugg.map(d=>chip(d,other)).join('')}</div>`;
+
+      const lk=lost.map(d=>fmtKey(d.getFullYear(),d.getMonth(),d.getDate()));
+      const sk=sugg.map(d=>fmtKey(d.getFullYear(),d.getMonth(),d.getDate()));
+      html+=`<button class="apply-btn" onclick="applySwap(${JSON.stringify(lk)},${JSON.stringify(sk)},'${parent}','${other}')">✅ Applicera bytet i schemat</button>`;
+    } else {
+      html+=`<div class="result-card neutral"><div class="result-row"><div class="result-ico">ℹ️</div><div class="result-text"><strong>Inga lediga dagar hittades</strong><small>Ni får komma överens manuellt om kompensation</small></div></div></div>`;
+    }
+  }
+
+  res.innerHTML=html;
+  res.classList.add('show');
+  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function applySwap(lk,sk,mp,op){
+  if(!confirm(`Applicera ${lk.length} dagsbyte i schemat?`)) return;
+  lk.forEach(k=>{ ov[k]=op; });
+  sk.forEach(k=>{ ov[k]=mp; });
+  persist(); renderAll();
+  document.getElementById('compResult').innerHTML=`<div class="result-card good"><div class="result-row"><div class="result-ico">✅</div><div class="result-text"><strong>Bytet är sparat!</strong><small>Dagarna syns med ✎ i kalendern</small></div></div></div>`;
+  showToast('Byte sparat ✓');
+}
+
+// ═══════════════════════════════════════
+//  UI
+// ═══════════════════════════════════════
+let activeTab='cal';
+function showTab(tab){
+  activeTab=tab;
+  ['cal','year','comp'].forEach(t=>{
+    document.getElementById(`view${t.charAt(0).toUpperCase()+t.slice(1)}`).classList.toggle('on',t===tab);
+    document.getElementById(`nav-${t}`).classList.toggle('on',t===tab);
+  });
+  // Only show fixed stats bar on calendar tab
+  document.getElementById('statsBar').style.display = tab==='cal' ? '' : 'none';
+  if(tab==='year') renderYearView();
+}
+
+function changeMonth(dir){
+  curMonth=(curMonth+dir+12)%12;
+  renderAll();
+  // Scroll to top smoothly
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function toggleEdit(){
+  editMode=!editMode;
+  document.getElementById('editBtn').classList.toggle('active',editMode);
+  document.getElementById('editBar').classList.toggle('on',editMode);
+  if(editMode) showToast('Redigeringsläge aktivt – klicka en dag');
+  else showToast('Redigering klar');
+  renderCalendar();
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(t._to);
+  t._to=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function getWeekNum(d){
+  const date=new Date(d); date.setHours(0,0,0,0);
+  date.setDate(date.getDate()+3-(date.getDay()+6)%7);
+  const w1=new Date(date.getFullYear(),0,4);
+  return 1+Math.round(((date-w1)/864e5-(3-(w1.getDay()+6)%7))/7);
+}
+
+// ═══════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════
+renderAll();
+// Firebase init after module loads
+setTimeout(initFirebase, 500);
+</script>
+</body>
+</html>
